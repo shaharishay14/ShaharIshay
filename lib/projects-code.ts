@@ -12,7 +12,7 @@ export interface ProjectMetrics {
 }
 
 /** Tabs above the carousel, in display order; the first is selected by default */
-export const SECTIONS = ["ML & Research", "AI Products", "Apps & Products", "Client Work"] as const;
+export const SECTIONS = ["AI Products", "ML & Research", "Apps & Products", "Client Work"] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export interface Project {

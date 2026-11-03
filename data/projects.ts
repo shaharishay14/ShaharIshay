@@ -8,7 +8,7 @@ export interface ProjectMetrics {
 }
 
 /** Tabs above the carousel, in display order; the first is selected by default */
-export const SECTIONS = ["ML & Research", "AI Products", "Apps & Products", "Client Work"] as const;
+export const SECTIONS = ["AI Products", "ML & Research", "Apps & Products", "Client Work"] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export interface Project {
@@ -60,6 +60,18 @@ export const projects: Project[] = [
     },
   },
   {
+    name: "wraithd",
+    description:
+      "Self-hosted AI agent harness on OpenAI, Anthropic or local Ollama models, connected to apps over MCP. Six safety guards live in code, not prompts, and a 16-task eval suite with cross-vendor LLM judges benchmarks every model.",
+    tagline: "Open-source AI agent harness",
+    status: "Open Source",
+    section: "AI Products",
+    link: "https://github.com/shaharishay14/wraithd",
+    icon: "projects/wraithd.png",
+    iconStyle: "tint",
+    colors: ["#2B2F3A", "#0B0D12"],
+  },
+  {
     name: "Seiton",
     description:
       "An AI assistant for every project. Tell it what you need in your own words; it adds tasks, moves deadlines and turns meetings into action items.",
@@ -81,18 +93,6 @@ export const projects: Project[] = [
     icon: "projects/agent-studio.svg",
     iconStyle: "tint",
     colors: ["#8B5CF6", "#4C1D95"],
-  },
-  {
-    name: "wraithd",
-    description:
-      "Self-hosted AI agent harness on OpenAI, Anthropic or local Ollama models, connected to apps over MCP. Six safety guards live in code, not prompts, and a 16-task eval suite with cross-vendor LLM judges benchmarks every model.",
-    tagline: "Open-source AI agent harness",
-    status: "Open Source",
-    section: "AI Products",
-    link: "https://github.com/shaharishay14/wraithd",
-    icon: "projects/wraithd.png",
-    iconStyle: "tint",
-    colors: ["#2B2F3A", "#0B0D12"],
   },
   {
     name: "agent-kit",
