@@ -97,7 +97,7 @@ export const projects: Project[] = [
     description:
       "Coordinator, managers and parallel Claude Code workers, each in its own git worktree, running 22 projects. The manager layer cuts tokens ~21% at the same pass rate; 94% of tasks pass checks first try.",
     tagline: "Multi-agent orchestration for Claude Code",
-    status: "Development",
+    status: "Open Source",
     section: "AI Products",
     link: "https://github.com/shaharishay14/agent-kit",
     colors: ["#F2A65A", "#C2410C"],
