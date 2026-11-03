@@ -83,6 +83,25 @@ export const projects: Project[] = [
     colors: ["#8B5CF6", "#4C1D95"],
   },
   {
+    name: "wraithd",
+    description:
+      "Self-hosted AI agent harness on OpenAI, Anthropic or local Ollama models, connected to apps over MCP. Six safety guards live in code, not prompts, and a 16-task eval suite with cross-vendor LLM judges benchmarks every model.",
+    tagline: "Open-source AI agent harness",
+    status: "Open Source",
+    section: "AI Products",
+    link: "https://github.com/shaharishay14/wraithd",
+    colors: ["#2B2F3A", "#0B0D12"],
+  },
+  {
+    name: "agent-kit",
+    description:
+      "A coordinator, project managers and parallel Claude Code workers, each in its own git worktree, that run 22 projects. Managers review every diff and re-run every check: 94% of tracked tasks pass first try.",
+    tagline: "Multi-agent orchestration for Claude Code",
+    status: "Development",
+    section: "AI Products",
+    colors: ["#F2A65A", "#C2410C"],
+  },
+  {
     name: "SuperSave",
     description:
       "Build a shopping list and SuperSave shows which of Israel's major grocery chains has your whole basket cheapest, in stores and online. An LLM assistant and receipt parsing track spending and surface deals that fit you.",
