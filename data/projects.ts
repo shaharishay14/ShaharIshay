@@ -90,6 +90,8 @@ export const projects: Project[] = [
     status: "Open Source",
     section: "AI Products",
     link: "https://github.com/shaharishay14/wraithd",
+    icon: "projects/wraithd.png",
+    iconStyle: "tint",
     colors: ["#2B2F3A", "#0B0D12"],
   },
   {
@@ -100,6 +102,8 @@ export const projects: Project[] = [
     status: "Open Source",
     section: "AI Products",
     link: "https://github.com/shaharishay14/agent-kit",
+    icon: "projects/agent-kit.svg",
+    iconStyle: "tint",
     colors: ["#F2A65A", "#C2410C"],
   },
   {
