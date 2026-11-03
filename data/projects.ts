@@ -95,10 +95,11 @@ export const projects: Project[] = [
   {
     name: "agent-kit",
     description:
-      "A coordinator, project managers and parallel Claude Code workers, each in its own git worktree, that run 22 projects. Managers review every diff and re-run every check: 94% of tracked tasks pass first try.",
+      "Coordinator, managers and parallel Claude Code workers, each in its own git worktree, running 22 projects. The manager layer cuts tokens ~21% at the same pass rate; 94% of tasks pass checks first try.",
     tagline: "Multi-agent orchestration for Claude Code",
     status: "Development",
     section: "AI Products",
+    link: "https://github.com/shaharishay14/agent-kit",
     colors: ["#F2A65A", "#C2410C"],
   },
   {
