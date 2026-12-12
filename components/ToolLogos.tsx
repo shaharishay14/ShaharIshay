@@ -3,7 +3,6 @@ import {
   siDocker,
   siFastapi,
   siModelcontextprotocol,
-  siDocker,
   siNextdotjs,
   siPython,
   siPytorch,
