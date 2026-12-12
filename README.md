@@ -46,9 +46,9 @@ Access admin features to add/edit projects:
 
 ## Features
 
-- Black and white portfolio: hero with an isometric line drawing (`public/hero.svg`), "Selected work" cards, a "More projects" list, the latest posts and an "Open to roles" block
+- Black and white portfolio: hero with an isometric line drawing (`public/hero.webp`), "Selected work" cards, a "More projects" list, the latest posts and an "Open to roles" block
 - Projects come from `data/projects.ts`. Set `featured` (1, 2, 3…) to show a project as a card in that order; the rest go in "More projects". Cards use `kind`, `summary` and `tags`
-- Card illustrations: put a PNG in `public/illustrations/` and set `illustration: "illustrations/<name>.png"` on the project. Until then the card shows the project name on a grey panel. Prompts for the set are in the project notes (Nano Banana)
+- Card illustrations: put an image (PNG, JPG or WebP) in `public/illustrations/` and set `illustration: "illustrations/<name>.webp"` on the project. Until then the card shows the project name on a grey panel. Prompts for the set are in the project notes (Nano Banana)
 - CV: put your PDF at `public/cv.pdf` and the "Download CV" buttons appear in the header and the "Open to roles" block
 - Contact form (dialog) with email notifications
 - Blog at `/blog` with demo videos, plus an RSS feed at `/rss.xml`

@@ -4,14 +4,14 @@ import type { Project } from "@/data/projects";
 export function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-dashed border-dash bg-surface">
+      <div className={`relative aspect-[4/3] w-full overflow-hidden border-b border-dashed border-dash ${project.illustration ? "bg-white" : "bg-surface"}`}>
         {project.illustration ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={`/${project.illustration}`}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">

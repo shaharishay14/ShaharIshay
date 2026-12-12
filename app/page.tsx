@@ -55,11 +55,11 @@ export default function Home() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hero.svg"
-            width={820}
-            height={560}
+            src="/hero.webp"
+            width={1152}
+            height={864}
             alt="Isometric line drawing of browser windows and panels connected to a central agent node"
-            className="mx-auto h-auto w-full max-w-[680px]"
+            className="mx-auto h-auto w-full max-w-[720px]"
           />
         </section>
 
