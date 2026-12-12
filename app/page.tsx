@@ -63,8 +63,8 @@ export default function Home() {
 
         {/* Tools */}
         <section className="dash-t dash-b">
-          <div className="mx-auto flex max-w-page flex-col gap-6 px-6 py-10 sm:px-10 lg:flex-row lg:items-start lg:gap-14">
-            <h2 className="shrink-0 font-display text-xl font-medium tracking-[-0.02em] lg:w-[200px] lg:pt-0.5">What I built with</h2>
+          <div className="mx-auto flex max-w-page flex-col gap-6 px-6 py-10 sm:px-10 lg:flex-row lg:items-center lg:gap-14">
+            <h2 className="shrink-0 whitespace-nowrap font-display text-xl font-medium tracking-[-0.02em]">What I built with</h2>
             <ToolLogos />
           </div>
         </section>
