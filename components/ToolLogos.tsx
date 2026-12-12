@@ -1,8 +1,9 @@
 import {
   siClaude,
+  siDocker,
   siFastapi,
   siModelcontextprotocol,
-  siN8n,
+  siDocker,
   siNextdotjs,
   siPython,
   siPytorch,
@@ -19,7 +20,7 @@ const TOOLS: { icon: SimpleIcon; name?: string }[] = [
   { icon: siNextdotjs },
   { icon: siFastapi },
   { icon: siPytorch },
-  { icon: siN8n },
+  { icon: siDocker },
 ]
 
 export function ToolLogos() {
