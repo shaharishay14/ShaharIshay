@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 const PAGES = [
   { name: "Work", href: "/#work", match: (p: string) => p === "/" },
   { name: "Writing", href: "/blog", match: (p: string) => p.startsWith("/blog") },
-  { name: "About", href: "/#about", match: () => false },
 ];
 
 export function NavLinks() {
