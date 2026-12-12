@@ -7,7 +7,7 @@ Personal portfolio website showcasing projects and contact information.
 - Next.js 14
 - TypeScript
 - Tailwind CSS
-- Motion + OGL (WebGL) for animations
+- Motion for the contact dialog
 - Resend (for contact form emails)
 
 ## Getting Started
@@ -22,6 +22,8 @@ npm install
 NEXT_PUBLIC_MODE_URL=your_admin_secret
 RESEND_API_KEY=your_resend_api_key
 ```
+
+   Optional: `NEXT_PUBLIC_SITE_URL=https://your-domain` so RSS and social cards use the real address.
 
 3. Run development server:
 ```bash
@@ -44,34 +46,36 @@ Access admin features to add/edit projects:
 
 ## Features
 
-- Light, single-column layout: name and links, a short intro, and a full-width WebGL drum carousel of project cards
-- Drum carousel with spring physics (drag, fling, scroll or ← →) and motion blur that grows with spin speed; click the front card to open the project
-- Projects grouped into tabs (`section` on each project; tab order is `SECTIONS` in `data/projects.ts`). Sections with fewer than 3 projects show flat cards instead of the drum
-- Project cards drawn from `data/projects.ts`: name, tagline, the project's icon (`public/projects/`), status and link on a colour gradient. Set `image` on a project to use your own card image instead
+- Black and white portfolio: hero with an isometric line drawing (`public/hero.svg`), "Selected work" cards, a "More projects" list, the latest posts and an "Open to roles" block
+- Projects come from `data/projects.ts`. Set `featured` (1, 2, 3…) to show a project as a card in that order; the rest go in "More projects". Cards use `kind`, `summary` and `tags`
+- Card illustrations: put a PNG in `public/illustrations/` and set `illustration: "illustrations/<name>.png"` on the project. Until then the card shows the project name on a grey panel. Prompts for the set are in the project notes (Nano Banana)
+- CV: put your PDF at `public/cv.pdf` and the "Download CV" buttons appear in the header and the "Open to roles" block
 - Contact form (dialog) with email notifications
-- Blog at `/blog`: one Markdown file per post in `content/blog/` (see below)
+- Blog at `/blog` with demo videos, plus an RSS feed at `/rss.xml`
 - Admin mode for project management
 
 ## Writing a blog post
 
-Add `content/blog/<slug>.md`; the file name becomes the URL (`/blog/<slug>`):
+Add `content/blog/<slug>.md`; the file name becomes the URL (`/blog/<slug>`). Start the file name with `_` to keep it as a hidden draft.
 
 ```md
 ---
 title: My post title
 date: 2026-10-18
-summary: One line shown on the blog index.
+summary: One line shown on the cards and under the title.
+tags: [Deep dive, agent-kit]
+cover: /blog/my-post.png        # optional, image under public/
+video: https://youtu.be/VIDEO_ID # optional: YouTube, Loom share link, or a file like /videos/demo.mp4
+videoLength: "2:14"             # optional, shown on the card
 ---
 
-Post body in Markdown.
+Post body in Markdown. Tables, code blocks and images are styled.
 ```
 
 Posts are listed newest first and built at deploy time.
 
-## UI components
+## Components
 
-- `lib/drum-carousel.ts`: the WebGL drum carousel (OGL, framework-agnostic), wrapped for React in `components/ui/drum-carousel.tsx`
-- `lib/project-cards.ts`: draws the project cards on a canvas
-- `components/ui/blur-fade.tsx`: Magic UI Blur Fade from [21st.dev](https://21st.dev) (used with blur off, as a gentle fade-up)
-
-`components.json` is set up, so more can be added with `npx shadcn@latest add <registry-url>`.
+- `components/SiteHeader.tsx`, `components/SiteFooter.tsx`: shared header and footer
+- `components/ProjectCard.tsx`, `components/PostCard.tsx`: home page cards
+- `components/AdminBar.tsx`: admin controls (add, edit, delete projects)

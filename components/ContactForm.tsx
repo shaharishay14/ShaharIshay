@@ -44,7 +44,7 @@ export function ContactForm() {
   };
 
   const field =
-    "w-full rounded-2xl border border-line bg-bg px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 outline-none transition-colors focus:border-accent/50 disabled:opacity-60";
+    "w-full border border-line bg-bg px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 outline-none transition-colors focus:border-ink disabled:opacity-60";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
@@ -90,7 +90,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-bg transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+        className="group flex h-12 w-full items-center justify-center gap-2 bg-ink text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span>{status === "loading" ? "Sending…" : "Send message"}</span>
         {status !== "loading" && (

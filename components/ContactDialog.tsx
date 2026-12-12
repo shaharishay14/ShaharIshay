@@ -31,13 +31,13 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          <div className="absolute inset-0 bg-ink/25 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
+          <div className="absolute inset-0 bg-white/70 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
           <motion.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-title"
-            className="relative w-full max-w-md rounded-[28px] border border-line bg-surface p-6 shadow-[0_24px_80px_-24px_rgba(23,24,28,0.35)] sm:p-8"
+            className="relative w-full max-w-md border border-ink bg-bg p-6 shadow-[8px_8px_0_0_rgba(10,10,10,1)] sm:p-8"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
@@ -47,11 +47,11 @@ export function ContactDialog({ open, onClose }: ContactDialogProps) {
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:bg-ink/5 hover:text-ink"
+              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center text-muted transition hover:bg-surface hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
-            <h2 id="contact-title" className="font-display text-[28px] font-bold leading-none tracking-tight">
+            <h2 id="contact-title" className="font-display text-[32px] font-medium leading-none tracking-[-0.03em]">
               Say hello
             </h2>
             <p className="mb-6 mt-3 text-[15px] leading-snug text-muted">

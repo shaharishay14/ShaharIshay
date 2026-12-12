@@ -1,293 +1,172 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, Suspense } from "react";
-import { MotionConfig, motion } from "motion/react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
-import { BlurFade } from "@/components/ui/blur-fade";
-import { DrumCarousel } from "@/components/ui/drum-carousel";
+import { Suspense } from "react";
+import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
-import { AddProjectModal } from "@/components/AddProjectModal";
-import { EditProjectModal } from "@/components/EditProjectModal";
-import { projects, Project, SECTIONS, Section } from "@/data/projects";
-import { FONTS_TO_LOAD, cardColors, renderProjectCards } from "@/lib/project-cards";
-import { projectsFileSource } from "@/lib/projects-code";
-import { cn } from "@/lib/utils";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ProjectCard } from "@/components/ProjectCard";
+import { PostCard } from "@/components/PostCard";
+import { ContactButton } from "@/components/ContactButton";
+import { AdminBar } from "@/components/AdminBar";
+import { projects } from "@/data/projects";
+import { getAllPosts } from "@/lib/blog";
+import { CV_PATH, hasCv } from "@/lib/site";
 
-// Below this many projects the drum would repeat cards to fill itself, so lay them out flat
-const MIN_DRUM_CARDS = 3;
+const EXPERIENCE = ["Sheba Medical Center", "WeSales", "PortfolioIQ", "test.io", "Afeka"];
 
-// Gentle entrance: fade and a short rise, no blur
-const fadeIn = { offset: 8, blur: "0px", duration: 0.6 } as const;
-
-function StatusDot({ status }: { status: Project["status"] }) {
-  return (
-    <span
-      className={cn("inline-block h-1.5 w-1.5 rounded-full", status === "Live" ? "bg-[#1F9D55]" : "bg-muted/50")}
-      aria-hidden="true"
-    />
-  );
-}
-
-// Cards are drawn on a canvas, so wait for the web fonts first (but never hang on them)
-async function loadCardFonts() {
-  const fonts = Promise.all(FONTS_TO_LOAD.map((f) => document.fonts.load(f))).then(() => document.fonts.ready);
-  await Promise.race([fonts.catch(() => undefined), new Promise((r) => setTimeout(r, 2500))]);
-}
-
-function HomeContent() {
-  const searchParams = useSearchParams();
-  const modeParam = searchParams.get("mode");
-  const adminSecret = process.env.NEXT_PUBLIC_MODE_URL;
-  const isAdminMode = !!adminSecret && modeParam === adminSecret;
-
-  const [cards, setCards] = useState<string[]>([]);
-  const [section, setSection] = useState<Section>(SECTIONS[0]);
-  const [active, setActive] = useState(0);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [editingProject, setEditingProject] = useState<Project | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    loadCardFonts()
-      .then(() => renderProjectCards(projects))
-      .then((images) => {
-        if (!cancelled) setCards(images);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  // Indices into `projects` (and `cards`) for the selected tab
-  const visible = useMemo(
-    () => projects.flatMap((p, i) => (p.section === section ? [i] : [])),
-    [section],
-  );
-  // Memoised so the drum only rebuilds when the tab or the rendered cards change
-  const visibleCards = useMemo(() => (cards.length ? visible.map((i) => cards[i]) : []), [cards, visible]);
-  const flat = visible.length < MIN_DRUM_CARDS;
-
-  const selectSection = (next: Section) => {
-    setSection(next);
-    setActive(0);
-  };
-
-  const openProject = useCallback(
-    (index: number) => {
-      const link = projects[visible[index]]?.link;
-      if (link) window.open(link, "_blank", "noopener,noreferrer");
-    },
-    [visible],
-  );
-
-  const handleDeleteProject = (projectName: string) => {
-    if (
-      !confirm(
-        `Delete project "${projectName}"? This will generate the updated projects array for you to copy.`,
-      )
-    ) {
-      return;
-    }
-    const projectsCode = projectsFileSource(projects.filter((p) => p.name !== projectName));
-    navigator.clipboard
-      .writeText(projectsCode)
-      .then(() => {
-        alert(
-          `Project deleted! The updated projects file has been copied to your clipboard. Replace the entire content in data/projects.ts`,
-        );
-      })
-      .catch(() => {
-        console.log("Updated projects file:");
-        console.log(projectsCode);
-        alert("Failed to copy. Check console for the updated projects file.");
-      });
-  };
-
-  const activeProject = projects[visible[active]];
+export default function Home() {
+  const featured = projects
+    .filter((p) => p.featured != null)
+    .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+  const more = projects.filter((p) => p.featured == null);
+  const posts = getAllPosts().slice(0, 3);
+  const cv = hasCv();
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="flex min-h-[100dvh] flex-col bg-bg text-ink lg:h-[100dvh] lg:overflow-hidden">
-        <div className="px-6 pt-8 sm:px-10 sm:pt-10 lg:px-12 xl:px-16">
-          <BlurFade {...fadeIn} delay={0.05}>
-            <SiteHeader>
-              {isAdminMode && (
-                <span className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsAddModalOpen(true)}
-                    className="flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-ink transition-colors hover:border-accent/50"
-                  >
-                    <Plus className="h-3.5 w-3.5" /> Add
-                  </button>
-                  {activeProject && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setEditingProject(activeProject)}
-                        aria-label={`Edit ${activeProject.name}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent/50"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteProject(activeProject.name)}
-                        aria-label={`Delete ${activeProject.name}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-accent/50"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </>
-                  )}
-                </span>
-              )}
-            </SiteHeader>
-          </BlurFade>
+    <div className="min-h-[100dvh] bg-bg text-ink">
+      <SiteHeader>
+        <Suspense fallback={null}>
+          <AdminBar />
+        </Suspense>
+      </SiteHeader>
 
-          <BlurFade {...fadeIn} delay={0.12}>
-            <h1 className="mt-10 max-w-[920px] font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.02em] sm:text-[42px] lg:mt-10 xl:text-[46px]">
-              Full stack and AI engineer bringing ML and LLMs into tools people actually&nbsp;use.
+      <main>
+        {/* Hero */}
+        <section className="mx-auto grid max-w-page items-center gap-12 px-6 pb-16 pt-14 sm:px-10 lg:grid-cols-[1fr_1.05fr] lg:pb-24 lg:pt-20">
+          <div>
+            <p className="eyebrow">AI engineer · Full stack · Tel Aviv</p>
+            <h1 className="mt-6 font-display text-[clamp(44px,6vw,84px)] font-medium leading-[0.98] tracking-[-0.04em]">
+              I build AI systems people actually use.
             </h1>
-          </BlurFade>
-
-          <BlurFade {...fadeIn} delay={0.2}>
-            <p className="mt-4 max-w-[640px] text-base leading-relaxed text-muted">
-              I build ML and LLM systems end to end, from a pathology research platform used by Sheba Medical Center researchers to stock forecasting models and LLM features in production apps. Plus the full stack web and mobile products around them.
+            <p className="mt-7 max-w-[520px] text-lg leading-relaxed text-soft">
+              Agent tooling, ML research platforms and the full stack products around them. I write about what I learn
+              while building.
             </p>
-          </BlurFade>
-        </div>
-
-        {/* Section tabs. On narrow screens the row scrolls sideways instead of wrapping */}
-        <BlurFade {...fadeIn} delay={0.26}>
-          <div
-            role="group"
-            aria-label="Project sections"
-            className="mt-8 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:px-10 lg:px-12 xl:px-16 [&::-webkit-scrollbar]:hidden"
-          >
-            {SECTIONS.map((name) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => selectSection(name)}
-                aria-pressed={name === section}
-                className={cn(
-                  "h-9 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors",
-                  name === section
-                    ? "border-ink bg-ink text-white"
-                    : "border-line bg-surface text-muted hover:border-ink/20 hover:text-ink",
-                )}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </BlurFade>
-
-        {/* Carousel */}
-        <section aria-label={`${section} projects`} className="relative flex h-[72svh] min-h-[440px] flex-col lg:h-auto lg:min-h-0 lg:flex-1">
-          {/* Soft wash in the front card's colour. One layer per project, crossfaded:
-              browsers can't animate between two gradients, so a single layer would jump */}
-          {projects.map((project, i) => (
-            <div
-              key={project.name}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 transition-opacity duration-700"
-              style={{
-                opacity: i === visible[active] ? 1 : 0,
-                background: `radial-gradient(40% 45% at 50% 47%, ${cardColors(project, i)[0]}2e, transparent 72%)`,
-              }}
-            />
-          ))}
-          <div className="relative min-h-0 flex-1">
-            {visibleCards.length > 0 &&
-              (flat ? (
-                <motion.div
-                  key={section}
-                  className="absolute inset-0 flex items-center justify-center gap-5 px-6 [container-type:size] sm:gap-8"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {visible.map((projectIndex, i) => {
-                    const project = projects[projectIndex];
-                    return (
-                      <a
-                        key={project.name}
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.name} (opens in a new tab)`}
-                        onMouseEnter={() => setActive(i)}
-                        onFocus={() => setActive(i)}
-                        // Same size as the drum's front card: 80% of the height, never wider than ~45%
-                        className="block aspect-[7/9] w-[min(62cqh,44cqw)] shrink-0 rounded-[3.86%/3%] transition-transform duration-300 hover:-translate-y-1.5"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element -- canvas-rendered data URL */}
-                        <img
-                          src={visibleCards[i]}
-                          alt=""
-                          draggable={false}
-                          className="h-full w-full rounded-[inherit] shadow-[0_18px_40px_-18px_rgba(23,24,28,0.35)]"
-                        />
-                      </a>
-                    );
-                  })}
-                </motion.div>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="#work" className="btn-dark">
+                See the work <span aria-hidden="true">⟶</span>
+              </Link>
+              {posts.length > 0 ? (
+                <Link href="/blog" className="btn-light">
+                  Read the blog
+                </Link>
               ) : (
-                <BlurFade key={section} offset={0} blur="0px" duration={0.8} delay={0.15} className="absolute inset-0">
-                  <DrumCarousel
-                    images={visibleCards}
-                    onActiveChange={setActive}
-                    onOpen={openProject}
-                    ariaLabel="Projects. Drag, scroll or use the arrow keys; click the front card to open it."
-                  />
-                </BlurFade>
-              ))}
+                <ContactButton className="btn-light">Get in touch</ContactButton>
+              )}
+            </div>
           </div>
-          {/* Fixed height: if the caption grew with longer descriptions, the drum above
-              would shrink and every card would resize */}
-          <div className="relative flex h-[116px] shrink-0 justify-center overflow-hidden px-6 sm:h-[124px]" aria-live="polite">
-            {activeProject && (
-              <motion.div
-                key={activeProject.name}
-                className="max-w-[520px] text-center"
-                initial={{ opacity: 0.4 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25 }}
-              >
-                <div className="flex items-center justify-center gap-2 text-[13px] font-medium text-muted">
-                  <span className="text-ink">{activeProject.name}</span>
-                  <span aria-hidden="true">·</span>
-                  <StatusDot status={activeProject.status} />
-                  {activeProject.status}
-                </div>
-                <p className="mt-2 line-clamp-3 text-sm leading-snug text-muted">{activeProject.description}</p>
-              </motion.div>
-            )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero.svg"
+            width={820}
+            height={560}
+            alt="Isometric line drawing of browser windows and panels connected to a central agent node"
+            className="mx-auto h-auto w-full max-w-[680px]"
+          />
+        </section>
+
+        {/* Where I've worked */}
+        <section className="dash-t dash-b">
+          <div className="mx-auto flex max-w-page flex-col gap-5 px-6 py-8 sm:px-10 lg:flex-row lg:items-center lg:gap-12">
+            <p className="max-w-[260px] shrink-0 text-sm leading-snug text-muted">
+              Built with and for teams at research labs and startups.
+            </p>
+            <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
+              {EXPERIENCE.map((name) => (
+                <li key={name} className="font-display text-xl font-semibold tracking-[-0.02em] text-[#9E9E9E]">
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <AddProjectModal isOpen={isAddModalOpen} onClose={() => setIsAddModalOpen(false)} />
+        {/* Selected work */}
+        <section id="work" className="mx-auto max-w-page scroll-mt-8 px-6 pt-24 sm:px-10">
+          <div className="mx-auto max-w-[680px] text-center">
+            <h2 className="font-display text-[clamp(36px,4.2vw,56px)] font-medium leading-[1.02] tracking-[-0.04em]">Selected work</h2>
+            <p className="mt-4 text-lg text-soft">AI products, ML research and apps I designed, built and shipped end to end.</p>
+          </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p) => (
+              <ProjectCard key={p.name} project={p} />
+            ))}
+          </div>
 
-        {editingProject && (
-          <EditProjectModal
-            isOpen
-            onClose={() => setEditingProject(null)}
-            project={editingProject}
-            allProjects={projects}
-          />
+          {more.length > 0 && (
+            <div className="mt-10 border border-dashed border-[#BDBDBD]">
+              <p className="eyebrow px-6 pt-6">More projects</p>
+              <ul className="mt-3">
+                {more.map((p) => {
+                  const row = (
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 py-4">
+                      <span className="flex flex-wrap items-baseline gap-x-4">
+                        <span className="font-display text-lg font-medium tracking-[-0.02em]">{p.name}</span>
+                        <span className="text-[15px] text-soft">{p.tagline}</span>
+                      </span>
+                      <span className="font-mono text-xs text-muted">
+                        {p.kind}
+                        {p.link && <span aria-hidden="true"> ⟶</span>}
+                      </span>
+                    </span>
+                  );
+                  return (
+                    <li key={p.name} className="border-t border-line">
+                      {p.link ? (
+                        <a href={p.link} target="_blank" rel="noopener noreferrer" className="block transition-colors hover:bg-surface">
+                          {row}
+                        </a>
+                      ) : (
+                        row
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </section>
+
+        {/* Writing */}
+        {posts.length > 0 && (
+          <section id="writing" className="mx-auto max-w-page px-6 pt-24 sm:px-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="font-display text-[clamp(36px,4.2vw,56px)] font-medium leading-[1.02] tracking-[-0.04em]">Writing</h2>
+                <p className="mt-4 text-lg text-soft">Notes on what I learn and build, with demos.</p>
+              </div>
+              <Link href="/blog" className="btn-light">
+                All posts <span aria-hidden="true">⟶</span>
+              </Link>
+            </div>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </section>
         )}
-      </div>
-    </MotionConfig>
-  );
-}
 
-export default function Home() {
-  return (
-    <Suspense fallback={<div className="min-h-[100dvh] bg-bg" />}>
-      <HomeContent />
-    </Suspense>
+        {/* Open to roles */}
+        <section id="about" className="mx-auto max-w-page scroll-mt-8 px-6 pt-24 sm:px-10">
+          <div className="flex flex-col gap-8 bg-ink px-8 py-12 text-white sm:px-12 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[640px]">
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Open to roles</p>
+              <h2 className="mt-4 font-display text-[clamp(30px,3.4vw,44px)] font-medium leading-[1.05] tracking-[-0.035em]">
+                AI Engineer, Full Stack Engineer or Researcher, in Israel.
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ContactButton className="btn bg-white text-ink hover:bg-[#EDEDED]">Get in touch</ContactButton>
+              {cv && (
+                <a href={CV_PATH} target="_blank" rel="noopener" className="btn-outline-light">
+                  Download CV
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
   );
 }

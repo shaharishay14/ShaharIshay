@@ -7,7 +7,7 @@ export interface ProjectMetrics {
   subtitle?: string;
 }
 
-/** Tabs above the carousel, in display order; the first is selected by default */
+/** Project groups, in display order */
 export const SECTIONS = ["AI Products", "ML & Research", "Apps & Products", "Client Work"] as const;
 export type Section = (typeof SECTIONS)[number];
 
@@ -15,18 +15,28 @@ export interface Project {
   name: string;
   description: string;
   status: "Live" | "Beta" | "Coming Soon" | "Development" | "Open Source";
-  /** Which tab the project is listed under */
+  /** Which group the project belongs to */
   section: Section;
+  /** Position in "Selected work" on the home page (1 = first). Projects without it go in the "More projects" list */
+  featured?: number;
+  /** Small label above the name, e.g. "AI product · open source" */
+  kind?: string;
+  /** One or two sentences for the home page card; falls back to `description` */
+  summary?: string;
+  /** Short tech tags shown on the card */
+  tags?: string[];
+  /** Card illustration (path under public/, no leading slash), e.g. "illustrations/wraithd.png" */
+  illustration?: string;
   link?: string;
-  /** Short line shown under the name on the card */
+  /** Short line shown in the "More projects" list */
   tagline?: string;
-  /** Icon or logo drawn in the middle of the card (path under public/, no leading slash) */
+  /** Project icon or logo (path under public/, no leading slash). Not shown by the current design */
   icon?: string;
-  /** "app" draws the icon as a rounded app icon; "tint" recolours a one-colour logo to the card text colour */
+  /** Legacy, not shown by the current design */
   iconStyle?: "app" | "tint";
-  /** Card background gradient, top-left to bottom-right */
+  /** Legacy, not shown by the current design */
   colors?: [string, string];
-  /** Optional full card image; replaces the generated card entirely */
+  /** Legacy, not shown by the current design */
   image?: string;
   metrics?: ProjectMetrics;
 }
@@ -39,6 +49,10 @@ export const projects: Project[] = [
     tagline: "Pathology ML, no terminal required",
     status: "Live",
     section: "ML & Research",
+    featured: 3,
+    kind: "ML research · Sheba Medical Center",
+    summary: "Browser control room for PANTHER, a pathology model: slides to trained models, no terminal.",
+    tags: ["FastAPI", "React", "PyTorch"],
     link: "https://github.com/shaharishay14/Bagheera",
     icon: "projects/bagheera.png",
     colors: ["#3A3D46", "#16171B"],
@@ -50,6 +64,7 @@ export const projects: Project[] = [
     tagline: "ML price forecasting",
     status: "Live",
     section: "ML & Research",
+    kind: "ML",
     link: "https://github.com/shaharishay14/Stock-Prediction",
     colors: ["#4C82FF", "#1E3FA8"],
     metrics: {
@@ -66,6 +81,10 @@ export const projects: Project[] = [
     tagline: "Open-source AI agent harness",
     status: "Open Source",
     section: "AI Products",
+    featured: 1,
+    kind: "AI product · open source",
+    summary: "Self-hosted agent harness over MCP, with six safety guards in code and a 16-task eval suite.",
+    tags: ["TypeScript", "MCP", "Evals"],
     link: "https://github.com/shaharishay14/wraithd",
     icon: "projects/wraithd.png",
     iconStyle: "tint",
@@ -78,6 +97,10 @@ export const projects: Project[] = [
     tagline: "Your AI assistant for every project",
     status: "Coming Soon",
     section: "AI Products",
+    featured: 5,
+    kind: "AI product · coming soon",
+    summary: "An AI assistant for every project: tasks, deadlines and meeting action items in plain words.",
+    tags: ["Next.js", "LLM"],
     link: "https://useseiton.com",
     icon: "projects/seiton.png",
     colors: ["#C9B8FF", "#8FD8EC"],
@@ -89,6 +112,10 @@ export const projects: Project[] = [
     tagline: "Build and automate AI agents",
     status: "Open Source",
     section: "AI Products",
+    featured: 6,
+    kind: "AI product · open source",
+    summary: "Create agents in plain language, connect 30+ apps and automate them with workflows.",
+    tags: ["Python", "Workflows"],
     link: "https://github.com/shaharishay14/agent-studio",
     icon: "projects/agent-studio.svg",
     iconStyle: "tint",
@@ -101,6 +128,10 @@ export const projects: Project[] = [
     tagline: "Multi-agent orchestration for Claude Code",
     status: "Open Source",
     section: "AI Products",
+    featured: 2,
+    kind: "AI tooling · open source",
+    summary: "Coordinator, managers and parallel Claude Code workers running 22 projects. 21% fewer tokens.",
+    tags: ["Claude Code", "Git worktrees"],
     link: "https://github.com/shaharishay14/agent-kit",
     icon: "projects/agent-kit.svg",
     iconStyle: "tint",
@@ -113,6 +144,10 @@ export const projects: Project[] = [
     tagline: "Find where your basket is cheapest",
     status: "Live",
     section: "Apps & Products",
+    featured: 4,
+    kind: "Product · live",
+    summary: "Shows which Israeli grocery chain has your whole basket cheapest, with an LLM assistant.",
+    tags: ["React Native", "LLM"],
     link: "https://supersave-ai.com",
     icon: "projects/supersave.png",
     iconStyle: "tint",
@@ -131,6 +166,7 @@ export const projects: Project[] = [
     tagline: "Verified MRR, slabbed",
     status: "Live",
     section: "Apps & Products",
+    kind: "Product",
     link: "https://slabbedmrr.com",
     icon: "projects/slabbedmrr.png",
     colors: ["#3BA8FF", "#0B5ED7"],
@@ -142,6 +178,7 @@ export const projects: Project[] = [
     tagline: "Habits, done nonchalantly",
     status: "Live",
     section: "Apps & Products",
+    kind: "iOS app",
     link: "https://nonchalife.com",
     icon: "projects/nonchalife.png",
     iconStyle: "app",
@@ -153,6 +190,7 @@ export const projects: Project[] = [
     tagline: "A zen step tracker",
     status: "Beta",
     section: "Apps & Products",
+    kind: "App",
     link: "https://github.com/shaharishay14/Bloom",
     icon: "projects/bloom.png",
     iconStyle: "app",
@@ -174,6 +212,7 @@ export const projects: Project[] = [
     tagline: "Festival production website",
     status: "Live",
     section: "Client Work",
+    kind: "Client work",
     link: "https://next-prod.com",
     icon: "projects/next-production.svg",
     iconStyle: "app",
@@ -186,6 +225,7 @@ export const projects: Project[] = [
     tagline: "Artist website",
     status: "Live",
     section: "Client Work",
+    kind: "Client work",
     link: "https://fishihagdol.com",
     icon: "projects/fishi-hagadol.svg",
     iconStyle: "app",
