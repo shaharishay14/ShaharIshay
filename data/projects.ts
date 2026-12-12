@@ -17,7 +17,7 @@ export interface Project {
   status: "Live" | "Beta" | "Coming Soon" | "Development" | "Open Source";
   /** Which group the project belongs to */
   section: Section;
-  /** Position in "Selected work" on the home page (1 = first). Projects without it go in the "More projects" list */
+  /** Position in "Selected work" on the home page (1 = first). Projects without it are not shown there */
   featured?: number;
   /** Small label above the name, e.g. "AI product · open source" */
   kind?: string;
@@ -25,10 +25,8 @@ export interface Project {
   summary?: string;
   /** Short tech tags shown on the card */
   tags?: string[];
-  /** Card illustration (path under public/, no leading slash), e.g. "illustrations/wraithd.png" */
-  illustration?: string;
   link?: string;
-  /** Short line shown in the "More projects" list */
+  /** Short one-line description */
   tagline?: string;
   /** Project icon or logo (path under public/, no leading slash). Not shown by the current design */
   icon?: string;
@@ -53,7 +51,6 @@ export const projects: Project[] = [
     kind: "ML research · Sheba Medical Center",
     summary: "Browser control room for PANTHER, a pathology model: slides to trained models, no terminal.",
     tags: ["FastAPI", "React", "PyTorch"],
-    illustration: "illustrations/bagheera.webp",
     link: "https://github.com/shaharishay14/Bagheera",
     icon: "projects/bagheera.png",
     colors: ["#3A3D46", "#16171B"],
@@ -85,8 +82,7 @@ export const projects: Project[] = [
     featured: 1,
     kind: "AI product · open source",
     summary: "Self-hosted agent harness over MCP, with six safety guards in code and a 16-task eval suite.",
-    tags: ["TypeScript", "MCP", "Evals"],
-    illustration: "illustrations/wraithd.webp",
+    tags: ["Python", "MCP", "Evals"],
     link: "https://github.com/shaharishay14/wraithd",
     icon: "projects/wraithd.png",
     iconStyle: "tint",
@@ -103,7 +99,6 @@ export const projects: Project[] = [
     kind: "AI product · coming soon",
     summary: "An AI assistant for every project: tasks, deadlines and meeting action items in plain words.",
     tags: ["Next.js", "LLM"],
-    illustration: "illustrations/seiton.webp",
     link: "https://useseiton.com",
     icon: "projects/seiton.png",
     colors: ["#C9B8FF", "#8FD8EC"],
@@ -115,7 +110,6 @@ export const projects: Project[] = [
     tagline: "Build and automate AI agents",
     status: "Open Source",
     section: "AI Products",
-    featured: 6,
     kind: "AI product · open source",
     summary: "Create agents in plain language, connect 30+ apps and automate them with workflows.",
     tags: ["Python", "Workflows"],
@@ -125,17 +119,16 @@ export const projects: Project[] = [
     colors: ["#8B5CF6", "#4C1D95"],
   },
   {
-    name: "agent-kit",
+    name: "Agent Fleet",
     description:
       "Coordinator, managers and parallel Claude Code workers, each in its own git worktree, running 22 projects. The manager layer cuts tokens ~21% at the same pass rate; 94% of tasks pass checks first try.",
     tagline: "Multi-agent orchestration for Claude Code",
     status: "Open Source",
     section: "AI Products",
-    featured: 2,
+    featured: 4,
     kind: "AI tooling · open source",
     summary: "Coordinator, managers and parallel Claude Code workers running 22 projects. 21% fewer tokens.",
     tags: ["Claude Code", "Git worktrees"],
-    illustration: "illustrations/agent-kit.webp",
     link: "https://github.com/shaharishay14/agent-kit",
     icon: "projects/agent-kit.svg",
     iconStyle: "tint",
@@ -148,11 +141,10 @@ export const projects: Project[] = [
     tagline: "Find where your basket is cheapest",
     status: "Live",
     section: "Apps & Products",
-    featured: 4,
+    featured: 2,
     kind: "Product · live",
     summary: "Shows which Israeli grocery chain has your whole basket cheapest, with an LLM assistant.",
     tags: ["React Native", "LLM"],
-    illustration: "illustrations/supersave.webp",
     link: "https://supersave-ai.com",
     icon: "projects/supersave.png",
     iconStyle: "tint",

@@ -21,7 +21,7 @@ export interface Project {
   status: "Live" | "Beta" | "Coming Soon" | "Development" | "Open Source";
   /** Which group the project belongs to */
   section: Section;
-  /** Position in "Selected work" on the home page (1 = first). Projects without it go in the "More projects" list */
+  /** Position in "Selected work" on the home page (1 = first). Projects without it are not shown there */
   featured?: number;
   /** Small label above the name, e.g. "AI product · open source" */
   kind?: string;
@@ -29,10 +29,8 @@ export interface Project {
   summary?: string;
   /** Short tech tags shown on the card */
   tags?: string[];
-  /** Card illustration (path under public/, no leading slash), e.g. "illustrations/wraithd.png" */
-  illustration?: string;
   link?: string;
-  /** Short line shown in the "More projects" list */
+  /** Short one-line description */
   tagline?: string;
   /** Project icon or logo (path under public/, no leading slash). Not shown by the current design */
   icon?: string;
