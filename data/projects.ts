@@ -95,7 +95,7 @@ export const projects: Project[] = [
     tagline: "Your AI assistant for every project",
     status: "Coming Soon",
     section: "AI Products",
-    featured: 5,
+    featured: 6,
     kind: "AI product · coming soon",
     summary: "An AI assistant for every project: tasks, deadlines and meeting action items in plain words.",
     tags: ["Next.js", "LLM"],
@@ -133,6 +133,19 @@ export const projects: Project[] = [
     icon: "projects/agent-kit.svg",
     iconStyle: "tint",
     colors: ["#F2A65A", "#C2410C"],
+  },
+  {
+    name: "MCP Switcher",
+    description:
+      "MCP Account Switcher is a TypeScript MCP gateway that holds many accounts per tool and routes each agent call to the right one, with a per-tool active account plus per-call overrides, namespaced tools, OAuth PKCE login and tokens kept in the OS keychain. Write tools require a named account. 79 tests run in CI, and it switches live between three Supabase orgs with no reconnect.",
+    tagline: "Many accounts per tool, one MCP gateway",
+    status: "Development",
+    section: "AI Products",
+    featured: 5,
+    kind: "AI tooling · in development",
+    summary: "MCP gateway that holds many accounts per tool and routes each agent call to the right one.",
+    tags: ["TypeScript", "MCP", "OAuth"],
+    link: "https://github.com/shaharishay14/mcp-account-switcher",
   },
   {
     name: "SuperSave",
