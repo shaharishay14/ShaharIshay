@@ -12,8 +12,9 @@ import { getAllPosts } from "@/lib/blog";
 import { CV_PATH, hasCv } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-// Five cards sit like the Olympic rings: three on top, two centred under the gaps
-const CARD_PLACEMENT = ["", "", "", "lg:col-start-2", "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-12px)] lg:col-span-2 lg:mx-0 lg:w-auto"];
+// Five cards sit like the Olympic rings: three on top, two centred under the gaps.
+// Any other count fills plain rows of three (six cards make 3 + 3)
+const FIVE_CARD_PLACEMENT = ["", "", "", "lg:col-start-2", "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-12px)] lg:col-span-2 lg:mx-0 lg:w-auto"];
 
 export default function Home() {
   const featured = projects
@@ -77,7 +78,7 @@ export default function Home() {
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {featured.map((p, i) => (
-              <ProjectCard key={p.name} project={p} index={i + 1} className={cn("lg:col-span-2", CARD_PLACEMENT[i])} />
+              <ProjectCard key={p.name} project={p} index={i + 1} className={cn("lg:col-span-2", featured.length === 5 && FIVE_CARD_PLACEMENT[i])} />
             ))}
           </div>
         </section>
