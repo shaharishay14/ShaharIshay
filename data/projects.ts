@@ -137,7 +137,7 @@ export const projects: Project[] = [
   {
     name: "MCP Switcher",
     description:
-      "MCP Account Switcher: a TypeScript MCP gateway that holds many accounts per tool and routes each agent call to the right one: a per-tool active account plus per-call overrides, namespaced tools, OAuth PKCE login and tokens kept in the OS keychain. Write tools require a named account. 79 tests run in CI, and it switches live between three Supabase orgs with no reconnect.",
+      "MCP Account Switcher is a TypeScript MCP gateway that holds many accounts per tool and routes each agent call to the right one, with a per-tool active account plus per-call overrides, namespaced tools, OAuth PKCE login and tokens kept in the OS keychain. Write tools require a named account. 79 tests run in CI, and it switches live between three Supabase orgs with no reconnect.",
     tagline: "Many accounts per tool, one MCP gateway",
     status: "Development",
     section: "AI Products",
