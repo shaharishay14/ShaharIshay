@@ -4,9 +4,10 @@ date: 2026-12-15
 summary: "One connector, many Supabase orgs, zero reconnects. Built end to end with Claude Code, running on AWS Lightsail behind a Cloudflare Tunnel."
 tags: [Deep dive, MCP]
 cover: /blog/mcp-account-switcher.webp
+video: /videos/mcp-account-switcher-promo.webm
+videoFallback: /videos/mcp-account-switcher-promo.mp4
+videoLength: "0:46"
 ---
-
-<!-- Hero: add the 46 second promo video by setting `video: /videos/mcp-account-switcher-promo.mp4` in the front matter (file under public/videos/). The cover image becomes its poster frame. -->
 
 I run a lot of projects at the same time. There's my day job, a few products of my own and some client work. Most of them have their own Supabase organization, and some have their own Gmail, Notion and GitHub too.
 
@@ -65,9 +66,6 @@ I wrote the plan first: milestones M0 to M8, one branch and one PR per milestone
 ## Using it in Claude Duet
 
 I added the gateway's address as a custom connector once. Everything else happens on the gateway's accounts page. I pick a tool from a preset list, log each account in on its own sign-in page, rename it, press Test, and set a default. The gateway picks up the change without a restart.
-
-<!-- Accounts page clip goes here (adding an account and renaming it, under 20 seconds, captioned):
-<video src="/videos/mcp-account-switcher-accounts.mp4" controls playsinline preload="metadata" muted></video> -->
 
 Now each project channel says "switch Supabase to acme" once and stays there. Writes still have to name the account, so nothing lands in the wrong org by accident.
 
