@@ -9,6 +9,8 @@ videoFallback: /videos/mcp-account-switcher-promo.mp4
 videoLength: "0:46"
 ---
 
+<p>Try it: <a href="https://mcp-account-switcher.vercel.app/" target="_blank" rel="noopener noreferrer">mcp-account-switcher.vercel.app</a></p>
+
 I run a lot of projects at the same time. There's my day job, a few products of my own and some client work. Most of them have their own Supabase organization, and some have their own Gmail, Notion and GitHub too.
 
 I do most of that work through Claude Duet, with one channel per project. The problem showed up fast. An MCP connector holds one login. So either every channel shared the same account, or I disconnected and reconnected every time I moved from one project to the next. I wanted each channel to work in the account it needs, and nothing else.
@@ -97,4 +99,4 @@ git clone https://github.com/shaharishay14/mcp-account-switcher && cd mcp-accoun
 
 The script asks for your address and, if you want one, a Cloudflare Tunnel token, then starts everything and prints a one-time setup code.
 
-Repo: [shaharishay14/mcp-account-switcher](https://github.com/shaharishay14/mcp-account-switcher)
+<p>Landing page: <a href="https://mcp-account-switcher.vercel.app/" target="_blank" rel="noopener noreferrer">mcp-account-switcher.vercel.app</a><br>Repo: <a href="https://github.com/shaharishay14/mcp-account-switcher" target="_blank" rel="noopener noreferrer">shaharishay14/mcp-account-switcher</a></p>
