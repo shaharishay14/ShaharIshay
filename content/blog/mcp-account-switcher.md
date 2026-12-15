@@ -3,9 +3,10 @@ title: "I built a gateway so each of my AI chats works in its own accounts"
 date: 2026-12-15
 summary: "One connector, many Supabase orgs, zero reconnects. Built end to end with Claude Code, running on AWS Lightsail behind a Cloudflare Tunnel."
 tags: [Deep dive, MCP]
+cover: /blog/mcp-account-switcher.webp
 ---
 
-<!-- Hero: add the 46 second promo video by setting `video: /videos/mcp-account-switcher-promo.mp4` in the front matter (file under public/videos/) and `cover:` for its poster frame. -->
+<!-- Hero: add the 46 second promo video by setting `video: /videos/mcp-account-switcher-promo.mp4` in the front matter (file under public/videos/). The cover image becomes its poster frame. -->
 
 I run a lot of projects at the same time. There's my day job, a few products of my own and some client work. Most of them have their own Supabase organization, and some have their own Gmail, Notion and GitHub too.
 
