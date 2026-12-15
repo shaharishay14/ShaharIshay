@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ShareOnX } from "@/components/ShareOnX";
+import { PostVideo } from "@/components/PostVideo";
 import { formatPostDate, getAllPosts, getOlderPost, getPost, videoSource } from "@/lib/blog";
 
 // Posts are built at deploy time; unknown slugs 404
@@ -64,7 +65,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           {(video || post.cover) && (
             <figure className="mt-10 border border-line bg-surface">
               {video?.kind === "file" ? (
-                <video src={video.src} controls playsInline preload="metadata" poster={post.cover} className="aspect-video w-full bg-ink" />
+                <PostVideo src={video.src} fallback={videoSource(post.videoFallback)?.kind === "file" ? post.videoFallback : undefined} poster={post.cover} />
               ) : video?.kind === "embed" ? (
                 <iframe
                   src={video.src}

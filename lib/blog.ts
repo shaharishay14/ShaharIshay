@@ -18,6 +18,8 @@ export interface PostMeta {
   cover?: string;
   /** Demo video: a file under public/ ("/videos/demo.mp4"), a YouTube link or a Loom share link */
   video?: string;
+  /** MP4 copy of a WebM `video` file, for browsers without WebM */
+  videoFallback?: string;
   /** Length shown on the card, e.g. "2:14" */
   videoLength?: string;
   readingMinutes: number;
@@ -49,6 +51,7 @@ function readPost(slug: string) {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     cover: optionalString(data.cover),
     video: optionalString(data.video),
+    videoFallback: optionalString(data.videoFallback),
     videoLength: data.videoLength != null ? String(data.videoLength) : undefined,
     readingMinutes: Math.max(1, Math.round(words / 230)),
   };
