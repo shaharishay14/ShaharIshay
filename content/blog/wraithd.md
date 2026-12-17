@@ -3,6 +3,7 @@ title: "I built my own AI agent. Here's what it does and how I test it"
 date: 2026-12-17
 summary: "wraithd is a personal agent that runs on your own machine, connects to your apps over MCP and works on your Claude subscription or any API key. The part that taught me the most was the evals."
 tags: [Deep dive, Agents, Evals]
+cover: /blog/wraithd.webp
 ---
 
 Since late October I've been building wraithd, a personal AI agent that runs on your own machine. It's always on in the background, it connects to the apps you already use, and it does things before you ask: a morning brief, a heads-up when something in your inbox needs you, a reminder at the right time. It's open source and on PyPI.
