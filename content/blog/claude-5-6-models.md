@@ -3,6 +3,8 @@ title: "Claude Sonnet 5.6 and Opus 5.6 are out: what's new, and what to check be
 date: 2026-12-22
 summary: "Anthropic released two new Claude models at the same prices as the old ones. Here's what changed, what can break in your code, and what I saw when I ran them in my own agent."
 tags: [Deep dive, Models, Agents]
+cover: /blog/claude-5-6-models.webp
+coverAlt: "Split image: Claude Opus 5.6 on dark green above a close-up of a shiny green insect shell, and Claude Sonnet 5.6 on blue above a white leaf skeleton"
 ---
 
 On December 21, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6. Both cost the same per token as the 5.5 models they follow, and both score higher on most of Anthropic's published benchmarks. Switching still takes some care: a few changes can break working code, and in my own tests the new models still left some mistakes unreported.
