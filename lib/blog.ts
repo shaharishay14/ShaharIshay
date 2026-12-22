@@ -16,6 +16,8 @@ export interface PostMeta {
   tags: string[];
   /** Cover image, path under public/ starting with "/" */
   cover?: string;
+  /** What the cover shows, for screen readers and link previews */
+  coverAlt?: string;
   /** Demo video: a file under public/ ("/videos/demo.mp4"), a YouTube link or a Loom share link */
   video?: string;
   /** MP4 copy of a WebM `video` file, for browsers without WebM */
@@ -50,6 +52,7 @@ function readPost(slug: string) {
     summary: String(data.summary ?? ""),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     cover: optionalString(data.cover),
+    coverAlt: optionalString(data.coverAlt),
     video: optionalString(data.video),
     videoFallback: optionalString(data.videoFallback),
     videoLength: data.videoLength != null ? String(data.videoLength) : undefined,

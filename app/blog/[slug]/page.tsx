@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description: post.summary,
       type: "article",
       publishedTime: post.date,
-      ...(post.cover ? { images: [post.cover] } : {}),
+      ...(post.cover ? { images: [{ url: post.cover, alt: post.coverAlt }] } : {}),
     },
   };
 }
@@ -76,7 +76,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={post.cover} alt="" className="w-full" />
+                <img src={post.cover} alt={post.coverAlt ?? ""} className="w-full" />
               )}
             </figure>
           )}
