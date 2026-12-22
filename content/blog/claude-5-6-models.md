@@ -81,3 +81,5 @@ Before you switch, set the effort level yourself, run your own tasks on both ver
 wraithd is open source: [shaharishay14/wraithd](https://github.com/shaharishay14/wraithd)
 
 Sources: [Anthropic's announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), [what's new in Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6), [what's new in Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6). Checked on December 22, 2026.
+
+Cover image: Anthropic
